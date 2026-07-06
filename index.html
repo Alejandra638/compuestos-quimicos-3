@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Interactivo de Química: Compuestos Ternarios</title>
+    <style>
+        :root {
+            --bg-principal: #F8F9FA;
+            --texto-principal: #1A1A1A;
+            --primario: #0056B3;
+            --secundario: #D9383A;
+            --exito: #1E7E34;
+            --borde: #333333;
+            --bloqueado: #CCCCCC;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            font-size: 18px; /* Letra grande para proyección */
+        }
+
+        header {
+            background-color: var(--primario);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 2.2rem; font-weight: 800; }
+        header p { margin: 10px 0 0 0; font-size: 1.2rem; }
+
+        .seccion {
+            background: white;
+            border: 3px solid var(--borde);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .borrosa {
+            filter: blur(4px);
+            pointer-events: none;
+            opacity: 0.4;
+            user-select: none;
+        }
+
+        h2 { color: var(--primario); border-bottom: 3px solid var(--primario); padding-bottom: 5px; font-size: 1.8rem; }
+        h3 { color: var(--secundario); font-size: 1.4rem; }
+
+        .alerta-peaje {
+            background-color: #FFF3CD;
+            color: #856404;
+            border: 2px solid #FFEEBA;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .btn {
+            background-color: var(--primario);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background-color: #004085; }
+        .btn-exito { background-color: var(--exito); }
+        .btn-exito:hover { background-color: #155724; }
+
+        .opcion-multiple {
+            margin: 15px 0;
+        }
+        .opcion-label {
+            display: block;
+            background: #EEEEEE;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid var(--borde);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .opcion-label:hover { background: #DDDDDD; }
+
+        .tabla-quimica {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .tabla-quimica th, .tabla-quimica td {
+            border: 2px solid var(--borde);
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .tabla-quimica th { background-color: #E9ECEF; }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback.correcto { background-color: #D4EDDA; color: #155724; display: block; border: 2px solid var(--exito); }
+        .feedback.incorrecto { background-color: #F8D7DA; color: #721C24; display: block; border: 2px solid var(--secundario); }
+
+        .formulas {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.3rem;
+            background: #EAEAEA;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Misión Química: El Salto a los Compuestos Ternarios</h1>
+    <p>Profesor/a y Alumnos en acción - Modo Proyección de Alto Contraste</p>
+</header>
+
+<section id="sec1" class="seccion">
+    <h2>1. Bitácora de Rescate: Compuestos Binarios</h2>
+    <p>¡Hola equipo! En nuestra última aventura en la pizarra descubrimos que los elementos de la Tabla Periódica se unen en <strong>duplas (compuestos binarios)</strong> buscando neutralizar sus cargas (¡las valencias se intercambian!). Vamos a recordar sus superpoderes en la vida diaria antes de avanzar:</p>
+    
+    <ul>
+        <li><strong>Óxidos Básicos (Metal + Oxígeno):</strong> Como el óxido de hierro que vemos en las rejas viejas abandonadas.</li>
+        <li><strong>Óxidos Ácidos / Anhídridos (No Metal + Oxígeno):</strong> Como el <span class="formulas">CO₂</span> que exhalamos y que las plantas usan para la fotosíntesis.</li>
+        <li><strong>Hidruros Metálicos (Metal + Hidrógeno):</strong> Usados en baterías recargables de alta tecnología.</li>
+        <li><strong>Hidrácidos / Hidruros No Metálicos (Hidrógeno + No Metal):</strong> El famoso <span class="formulas">HCl</span> (ácido clorhídrico) que trabaja en nuestro estómago desintegrando la comida.</li>
+        <li><strong>Sales Binarias (Metal + No Metal):</strong> La infaltable sal de mesa o cloruro de sodio (<span class="formulas">NaCl</span>).</li>
+    </ul>
+
+    <h3>🚨 PEAJE OBLIGATORIO: Demuestra que recuerdas las cargas</h3>
+    <p>Si combinamos el Hierro con valencia <strong>(III)</strong> y el Oxígeno con valencia <strong>(II)</strong>, ¿cuál es la fórmula resultante neutralizada y su nombre tradicional?</p>
+    
+    <div class="opcion-multiple">
+        <label class="opcion-label"><input type="radio" name="p1" value="a"> FeO - Óxido Ferroso</label>
+        <label class="opcion-label"><input type="radio" name="p1" value="b"> Fe₃O₂ - Óxido de Hierro</label>
+        <label class="opcion-label"><input type="radio" name="p1" value="c"> Fe₂O₃ - Óxido Férrico</label>
+    </div>
+    <button class="btn" onclick="verificarPeaje1()">Desbloquear Siguiente Nivel</button>
+    <div id="fb1" class="feedback"></div>
+</section>
+
+<section id="sec2" class="seccion borrosa">
+    <h2>2. El Gran Descubrimiento: ¿Y si sumamos Agua?</h2>
+    <p>¡Excelente! Ya dominamos las duplas. Pero en la naturaleza las cosas se mezclan. Imagina que un <strong>Óxido Ácido</strong> flotando en el aire (contaminación por fábricas) se cruza con una nube llena de <strong>Agua (<span class="formulas">H₂O</span>)</strong>. O que a la cal viva (<strong>Óxido Básico</strong>) de una obra en construcción le cae un balde de agua.</p>
+    
+    <p>¡Hagamos la suma matemática en la pizarra! Contemos cuántos elementos quedan en total:</p>
+    
+    <blockquote>
+        <strong>Caso A (Metal):</strong> Óxido de Calcio (<span class="formulas">CaO</span>) + Agua (<span class="formulas">H₂O</span>) = <span class="formulas">Ca(OH)₂</span> <br>
+        <em>¡Contemos! Hay Calcio (Metal), Oxígeno e Hidrógeno. ¡Son TRES elementos distintos! ¡Es un compuesto TERNARIO!</em>
+    </blockquote>
+
+    <blockquote>
+        <strong>Caso B (No Metal):</strong> Anhídrido Carbónico (<span class="formulas">CO₂</span>) + Agua (<span class="formulas">H₂O</span>) = <span class="formulas">H₂CO₃</span> <br>
+        <em>¡Contemos! Hay Hidrógeno, Carbono (No metal) y Oxígeno. ¡Otro compuesto TERNARIO!</em>
+    </blockquote>
+
+    <h3>🚨 PEAJE OBLIGATORIO: El Detective de Átomos</h3>
+    <p>¿Cuál es la diferencia principal entre un Hidrácido (binario como el <span class="formulas">HCl</span>) y un Oxácido (ternario como el <span class="formulas">H₂CO₃</span>)?</p>
+    
+    <div class="opcion-multiple">
+        <label class="opcion-label"><input type="radio" name="p2" value="a"> El oxácido tiene Oxígeno en su estructura además de Hidrógeno y No Metal; el hidrácido no tiene oxígeno.</label>
+        <label class="opcion-label"><input type="radio" name="p2" value="b"> Los hidrácidos tienen metales en su estructura.</label>
+        <label class="opcion-label"><input type="radio" name="p2" value="c"> No hay ninguna diferencia, se llaman igual.</label>
+    </div>
+    <button class="btn" onclick="verificarPeaje2()">Desbloquear Siguiente Nivel</button>
+    <div id="fb2" class="feedback"></div>
+</section>
+
+<section id="sec3" class="seccion borrosa">
+    <h2>3. Hidróxidos vs Oxácidos: Amigos y Rivales</h2>
+    <p>Los compuestos ternarios se dividen en dos bandos muy importantes según quién los originó:</p>
+
+    <table class="tabla-quimica">
+        <thead>
+            <tr>
+                <th>Característica</th>
+                <th>HIDRÓXIDOS (Bases)</th>
+                <th>OXÁCIDOS (Ácidos)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>¿Cómo nacen?</strong></td>
+                <td>Óxido Básico (Metal) + Agua</td>
+                <td>Óxido Ácido (No Metal) + Agua</td>
+            </tr>
+            <tr>
+                <td><strong>Grupo Clave</strong></td>
+                <td>Tienen el grupo <strong>Radical Oxhidrilo <span class="formulas">(OH)⁻¹</span></strong></td>
+                <td>Empiezan siempre con <strong>Hidrógeno <span class="formulas">H⁺¹</span></strong></td>
+            </tr>
+            <tr>
+                <td><strong>Fórmula General</strong></td>
+                <td><span class="formulas">M(OH)ₓ</span> (Donde X es la valencia del metal)</td>
+                <td><span class="formulas">H + No Metal + O</span></td>
+            </tr>
+            <tr>
+                <td><strong>Uso Cotidiano</strong></td>
+                <td>Jabones, antiácidos estomacales, limpiadores de cañerías.</td>
+                <td>Baterías de autos, gaseosas (ácido fosfórico), lluvia ácida.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>🚨 PEAJE OBLIGATORIO: Reconocimiento de Campo</h3>
+    <p>Si ves una botella en el laboratorio con la fórmula <span class="formulas">NaOH</span> (Soda cáustica usada para destapar cañerías) y otra con <span class="formulas">HNO₃</span>, ¿qué tipo de compuestos son respectivamente?</p>
+    
+    <div class="opcion-multiple">
+        <label class="opcion-label"><input type="radio" name="p3" value="a"> Ambos son ácidos.</label>
+        <label class="opcion-label"><input type="radio" name="p3" value="b"> NaOH es un Hidróxido (tiene OH) y HNO₃ es un Oxácido.</label>
+        <label class="opcion-label"><input type="radio" name="p3" value="c"> NaOH es un óxido y HNO₃ es un hidruro.</label>
+    </div>
+    <button class="btn" onclick="verificarPeaje3()">Desbloquear Transferencia y Cierre</button>
+    <div id="fb3" class="feedback"></div>
+</section>
+
+<section id="sec4" class="seccion borrosa">
+    <h2>4. Gran Desafío Final: El Tablero de Control Química General</h2>
+    <p>¡Llegaste a la última etapa! Vamos a transferir todo lo que sabemos de las nomenclaturas (Tradicional, Stock y Atomicidad) que usábamos en los binarios hacia los ternarios.</p>
+    <p><em>Regla de Oro que ya sabes:</em> En los <strong>Hidróxidos</strong> es facilísimo: cambiamos la palabra "Óxido" por "Hidróxido". ¡Las terminaciones <strong>-oso</strong> e <strong>-ico</strong> siguen funcionando igual!</p>
+
+    <hr>
+    <h3>📝 Ejercicio 1: Refuerzo de Conceptos</h3>
+    <p>El hidróxido usado en los antiácidos medicinales es el Hidróxido de Magnesio (el Magnesio solo tiene valencia 2). ¿Cuál es su fórmula química correcta?</p>
+    <div class="opcion-multiple">
+        <label class="opcion-label"><input type="radio" name="pFinal1" value="a"> MgOH</label>
+        <label class="opcion-label"><input type="radio" name="pFinal1" value="b"> Mg(OH)₂</label>
+        <label class="opcion-label"><input type="radio" name="pFinal1" value="c"> Mg₂OH</label>
+    </div>
+
+    <h3>🔄 Ejercicio 2: Transferencia a la Vida Real</h3>
+    <p>Un gas de escape de un auto (<span class="formulas">SO₃</span> - Anhídrido Sulfúrico) se une con el agua de la lluvia. Siguiendo las reglas de "sumar todo", se forma <span class="formulas">H₂SO₄</span>. ¿Cuál es su nomenclatura tradicional?</p>
+    <div class="opcion-multiple">
+        <label class="opcion-label"><input type="radio" name="pFinal2" value="a"> Ácido Sulfuroso</label>
+        <label class="opcion-label"><input type="radio" name="pFinal2" value="b"> Hidróxido de Azufre</label>
+        <label class="opcion-label"><input type="radio" name="pFinal2" value="c"> Ácido Sulfúrico</label>
+    </div>
+
+    <h3>⏱️ Ejercicio 3: Autoevaluación Estricta de Nomenclatura</h3>
+    <p>¿Cuál es el nombre por <strong>Stock</strong> del compuesto <span class="formulas">Fe(OH)₃</span>?</p>
+    <div class="opcion-multiple">
+        <label class="opcion-label"><input type="radio" name="pFinal3" value="a"> Hidróxido de Hierro (III)</label>
+        <label class="opcion-label"><input type="radio" name="pFinal3" value="b"> Trihidróxido de Hierro</label>
+        <label class="opcion-label"><input type="radio" name="pFinal3" value="c"> Hidróxido Férrico</label>
+    </div>
+
+    <button class="btn btn-exito" onclick="evaluarTodo()">Enviar Evaluación Final</button>
+    <div id="fbFinal" class="feedback"></div>
+</section>
+
+<script>
+    function verificarPeaje1() {
+        const r = document.querySelector('input[name="p1"]:checked');
+        const fb = document.getElementById('fb1');
+        if(r && r.value === 'c') {
+            fb.className = "feedback correcto";
+            fb.innerHTML = "¡Excelente! Cruzas el 2 del oxígeno al Hierro y el 3 del hierro al Oxígeno. Queda Fe₂O₃ (Óxido Férrico). ¡Nivel 2 Desbloqueado!";
+            document.getElementById('sec2').classList.remove('borrosa');
+        } else {
+            fb.className = "feedback incorrecto";
+            fb.innerHTML = "Oh no, recuerda que las valencias se intercambian de forma cruzada para neutralizar la molécula. ¡Inténtalo de nuevo con tu equipo!";
+        }
+    }
+
+    function verificarPeaje2() {
+        const r = document.querySelector('input[name="p2"]:checked');
+        const fb = document.getElementById('fb2');
+        if(r && r.value === 'a') {
+            fb.className = "feedback correcto";
+            fb.innerHTML = "¡Brillante descubrimiento! Los oxácidos tienen Oxígeno porque provienen de sumarle agua a un óxido. ¡Nivel 3 Desbloqueado!";
+            document.getElementById('sec3').classList.remove('borrosa');
+        } else {
+            fb.className = "feedback incorrecto";
+            fb.innerHTML = "Revisa los ejemplos de arriba, cuenta los átomos de Oxígeno presentes en el Caso B.";
+        }
+    }
+
+    function verificarPeaje3() {
+        const r = document.querySelector('input[name="p3"]:checked');
+        const fb = document.getElementById('fb3');
+        if(r && r.value === 'b') {
+            fb.className = "feedback correcto";
+            fb.innerHTML = "¡Perfecto! Identificaste el grupo (OH) del hidróxido y los tres elementos con hidrógeno al principio del oxácido. ¡Desafío Final Disponible!";
+            document.getElementById('sec4').classList.remove('borrosa');
+        } else {
+            fb.className = "feedback incorrecto";
+            fb.innerHTML = "Pista: Busca cuál de las fórmulas tiene el grupo (OH) característico de las bases o hidróxidos.";
+        }
+    }
+
+    function evaluarTodo() {
+        const r1 = document.querySelector('input[name="pFinal1"]:checked');
+        const r2 = document.querySelector('input[name="pFinal2"]:checked');
+        const r3 = document.querySelector('input[name="pFinal3"]:checked');
+        const fb = document.getElementById('fbFinal');
+        
+        if(!r1 || !r2 || !r3) {
+            fb.className = "feedback incorrecto";
+            fb.innerHTML = "Por favor responde todas las preguntas del examen antes de enviar.";
+            return;
+        }
+
+        let nota = 0;
+        if(r1.value === 'b') nota++;
+        if(r2.value === 'c') nota++;
+        if(r3.value === 'a') nota++;
+
+        if(nota === 3) {
+            fb.className = "feedback correcto";
+            fb.innerHTML = "¡Felicitaciones! Nota: 3/3. Han comprendido el origen, la importancia cotidiana, las fórmulas y la transferencia de la nomenclatura de los compuestos ternarios. ¡Son oficialmente expertos en reacciones!";
+        } else {
+            fb.className = "feedback incorrecto";
+            fb.innerHTML = `Completado. Nota: ${nota}/3. Revisen en grupo las respuestas erróneas. ¡La química se aprende equivocándose y volviendo a intentar en el laboratorio!`;
+        }
+    }
+</script>
+
+</body>
+</html>
